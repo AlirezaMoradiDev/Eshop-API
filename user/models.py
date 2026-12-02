@@ -3,34 +3,27 @@ from django.contrib.auth.models import BaseUserManager, AbstractBaseUser
 
 
 class MyUserManager(BaseUserManager):
-    def create_user(self, username, firstName, lastName, email, address, phone, date_of_birth, password=None):
+    def create_user(self, username, firstName, password=None, email=None):
         if not username:
             raise ValueError("Users must have an username")
 
         user = self.model(
             username = username,
             firstName = firstName,
-            lastName = lastName,
             email=self.normalize_email(email),
-            address = address,
-            phone = phone,
-            date_of_birth=date_of_birth,
+
         )
 
         user.set_password(password)
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, username, firstName, lastName, email, address, phone, date_of_birth, password=None):
+    def create_superuser(self, username, firstName, email=None, password=None):
         user = self.create_user(
             username=username,
             firstName=firstName,
-            lastName=lastName,
             email=email,
-            password=password,
-            address=address,
-            phone=phone,
-            date_of_birth=date_of_birth,
+            password=password
         )
         user.is_admin = True
         user.save(using=self._db)
@@ -41,25 +34,27 @@ class MyUser(AbstractBaseUser):
     username = models.CharField(max_length=150, unique=True)
 
     firstName = models.CharField(max_length=100)
-    lastName = models.CharField(max_length=200)
+    lastName = models.CharField(max_length=200, null=True, blank=True)
 
     email = models.EmailField(
         verbose_name="email address",
         max_length=255,
         unique=True,
+        null=True,
+        blank=True
     )
 
-    address = models.TextField()
-    phone = models.CharField(max_length=15)
+    address = models.TextField(null=True, blank=True)
+    phone = models.CharField(max_length=15, null=True, blank=True)
 
-    date_of_birth = models.DateField()
+    date_of_birth = models.DateField(null=True, blank=True)
     is_active = models.BooleanField(default=True)
     is_admin = models.BooleanField(default=False)
 
     objects = MyUserManager()
 
     USERNAME_FIELD = "username"
-    REQUIRED_FIELDS = ['firstName', 'lastName', 'email', 'address', 'phone', 'date_of_birth']
+    REQUIRED_FIELDS = ['firstName', 'email' ]
 
     def __str__(self):
         return self.username

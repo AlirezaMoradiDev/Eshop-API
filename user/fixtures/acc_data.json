@@ -1,0 +1,43 @@
+[
+  {
+    "model": "user.myuser",
+    "pk": 1,
+    "fields": {
+    "username": "alireza_dev",
+    "email": "alireza@example.com",
+    "firstName": "Alireza",
+    "lastName": "Karimi",
+    "phone": "+989121234567",
+    "address": "Tehran, Vanak Square, 12th St, No. 45",
+    "date_of_birth": "2003-08-14"
+    }
+
+  },
+  {
+    "model": "user.myuser",
+    "pk": 2,
+    "fields": {
+    "username": "sara_88",
+    "email": "sara88@example.com",
+    "firstName": "Sara",
+    "lastName": "Ahmadi",
+    "phone": "+989301112233",
+    "address": "Isfahan, Chaharbagh Ave, No. 78",
+    "date_of_birth": "1998-02-25"
+    }
+
+  },
+  {
+    "model": "user.myuser",
+    "pk": 3,
+    "fields": {
+    "username": "mohsen_rezaei",
+    "email": "mohsen.r@example.com",
+    "firstName": "Mohsen",
+    "lastName": "Rezaei",
+    "phone": "+989121111222",
+    "address": "Mashhad, Sajjad Blvd, No. 21",
+    "date_of_birth": "1995-11-03"
+    }
+  }
+]

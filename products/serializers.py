@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Category, Product
+from .models import Category, Product, Cart, CartItem
 
 
 class CategorySerializers(serializers.ModelSerializer):
@@ -38,4 +38,13 @@ class ProductSerializers(serializers.ModelSerializer):
         return attrs
 
 
+class CartSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Cart
+        fields = ['user', 'session_key']
 
+
+class CartItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CartItem
+        fields = ['product', 'quantity']

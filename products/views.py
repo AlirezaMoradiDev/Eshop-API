@@ -1,13 +1,13 @@
 from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import IsAdminUser, AllowAny
+from rest_framework.permissions import IsAdminUser, AllowAny, IsAuthenticated
 from rest_framework.views import APIView
-from .serializers import CategorySerializers, ProductSerializers, CartSerializer
-from .models import Category, Product, Cart
+from .serializers import CategorySerializers, ProductSerializers, CartSerializer, CartItemSerializer
+from .models import Category, Product, Cart, CartItem
 
 @api_view(['POST'])
-@permission_classes([IsAdminUser]) #  is_authenticated=True  ---->  is_staff=True ---->  ...
+@permission_classes([IsAdminUser]) 
 def add_category(request):
     serializer = CategorySerializers(data=request.data)
     if serializer.is_valid():
@@ -18,7 +18,7 @@ def add_category(request):
 
 
 @api_view(['GET'])
-@permission_classes([IsAdminUser]) #  is_authenticated=True  ---->  is_staff=True ---->  ...
+@permission_classes([IsAuthenticated]) #  is_authenticated=True  ---->  is_staff=True ---->  ...
 def read_all_category(request):
     objs_catg = Category.objects.all()
     serializer = CategorySerializers(instance=objs_catg, many=True)
@@ -124,17 +124,22 @@ class ProductAPI(APIView):
 class CartAPI(APIView):
     permission_classes = [AllowAny]
     def get(self, request):
-        var = request.session.session_key
-        if Cart.objects.filter(session_key=var).exists():  # exist cart for user???
+        if Cart.objects.filter(session_key=request.session.session_key).exists():  # exist cart for user???
             pass
         else:
             if not request.session.session_key:  # 1. create session for user if not exist
                 request.session.create()
-            cart = Cart.objects.create(user=None, session_key=var) # 2. create cart
+            cart = Cart.objects.create(user=None, session_key=request.session.session_key) # 2. create cart
 
-        cart = Cart.objects.get(session_key=var) # call
+        cart = Cart.objects.get(session_key=request.session.session_key) # call
         if request.user.is_authenticated:
-            cart.user = request.user
+                cart.user = request.user
+
 
         serializer = CartSerializer(instance=cart)
         return Response(serializer.data)
+
+    def post(self, request):
+        pass
+
+

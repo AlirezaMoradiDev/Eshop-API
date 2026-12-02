@@ -1,6 +1,6 @@
 # EShop API — Django REST Framework
 
-A scalable e-commerce backend built with `Django REST Framework` (DRF).
+A scalable e-commerce backend built withز (DRF).
 This project provides a clean and modular API for managing products, categories, users, carts, and orders — with JWT authentication and admin-level permissions.
 
 # Table of Contents
